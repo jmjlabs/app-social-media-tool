@@ -1,0 +1,17 @@
+{
+  "name": "@jmjlabs/app-social-media-tool",
+  "version": "1.0.0",
+  "description": "Multi-network social publishing workbench, weighted character budgeter, budget-safe thread splitter, UTM campaign linker, and scheduled dispatch queue built in strict TypeScript.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}

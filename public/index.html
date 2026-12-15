@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-social-media-tool | @jmjlabs Multi-Network Thread &amp; Campaign Scheduler</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-social-media-tool</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="dispatch-now-btn" class="btn-outline">Run Due Queue Dispatcher</button>
+        <button type="button" id="export-queue-btn" class="btn-outline">Export Queue .json</button>
+      </div>
+    </header>
+
+    <div class="studio-grid">
+      <section class="card">
+        <div class="card-title">1. MULTI-NETWORK COMPOSER &amp; UTM LINK BUILDER</div>
+        <div class="platform-checks" id="platform-checks">
+          <label><input type="checkbox" value="x" checked /> X (280w)</label>
+          <label><input type="checkbox" value="bluesky" checked /> Bluesky (300)</label>
+          <label><input type="checkbox" value="mastodon" /> Mastodon (500)</label>
+          <label><input type="checkbox" value="linkedin" checked /> LinkedIn (3000)</label>
+        </div>
+
+        <textarea id="composer-input" rows="8" placeholder="Write post or multi-part thread (use --- on its own line for explicit thread breaks)..."></textarea>
+
+        <div class="budgets-row" id="budgets-row"></div>
+
+        <div class="utm-bar">
+          <input id="utm-source" type="text" placeholder="utm_source (e.g. x)" />
+          <input id="utm-medium" type="text" placeholder="utm_medium (e.g. social)" />
+          <input id="utm-campaign" type="text" placeholder="utm_campaign (e.g. launch)" />
+          <button type="button" id="apply-utm-btn" class="btn-outline">Tag Links</button>
+        </div>
+
+        <div class="schedule-bar">
+          <input id="schedule-dt" type="datetime-local" aria-label="Schedule Timestamp" />
+          <button type="button" id="save-draft-btn" class="btn-outline">Save Draft</button>
+          <button type="button" id="enqueue-btn" class="btn-primary">Schedule Campaign</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="preview-head">
+          <div class="card-title" style="margin:0">2. LIVE THREAD SPLITTER PREVIEW</div>
+          <select id="preview-platform" aria-label="Preview Target Platform">
+            <option value="x" selected>Preview: X Thread (280 Weighted)</option>
+            <option value="bluesky">Preview: Bluesky Thread (300)</option>
+            <option value="mastodon">Preview: Mastodon Thread (500)</option>
+            <option value="linkedin">Preview: LinkedIn Post (3000)</option>
+          </select>
+        </div>
+        <div id="thread-preview" class="thread-preview"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:1.15rem">
+      <div class="card-title">3. CAMPAIGN DISPATCH QUEUE</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Networks</th>
+            <th>Scheduled Time</th>
+            <th>Excerpt</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="queue-tbody"></tbody>
+      </table>
+    </section>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
